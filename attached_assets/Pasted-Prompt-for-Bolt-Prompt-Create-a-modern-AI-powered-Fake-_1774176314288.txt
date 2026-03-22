@@ -1,0 +1,203 @@
+Prompt for Bolt
+
+Prompt:
+
+Create a modern AI-powered Fake News Detection Web Application that helps users verify whether a news article, message, or social media post is real or fake.
+
+Main Goal
+
+The website should allow users to paste a news article, WhatsApp forward, tweet, or link, and the system should analyze it using AI and show a probability score of whether it is fake or real along with explanations and trusted sources.
+
+Core Features
+1. News / Message Analyzer
+
+Users can:
+
+Paste a news article
+Paste a WhatsApp forward message
+Paste a social media post
+Paste a URL of a news website
+
+The AI should analyze:
+
+Language patterns
+Sensational words
+Misinformation signals
+Source credibility
+
+Then show:
+
+Fake probability score (%)
+Real probability score (%)
+Confidence meter
+Explanation of why it might be fake
+
+Example output:
+
+Fake Probability: 78%
+Reasons:
+
+Unverified source
+Emotional language detected
+No credible references
+2. URL News Verification
+
+Users can paste a news website link.
+
+The system should:
+
+Extract article text
+Analyze it
+Compare it with trusted news sources
+
+Show:
+
+Matching news from trusted sources
+Fake or misleading indicators
+3. AI Fact Checker
+
+Users can ask questions like:
+
+“Is this news true?”
+
+The AI should:
+
+Analyze the claim
+Show fact-check results
+Provide reliable sources.
+4. Screenshot Fake News Detector
+
+Allow users to:
+
+Upload a screenshot of a news post.
+
+The system should:
+
+Use OCR to extract text
+Analyze the text
+Detect fake news indicators.
+5. News Source Credibility Checker
+
+Users can type a news website name.
+
+The system should display:
+
+Credibility score
+Political bias indicator
+Trust rating
+Country of origin
+
+Example:
+
+Website: example-news.com
+Trust Score: 45 / 100
+Credibility: Low
+
+6. Trending Fake News Section
+
+Create a dashboard showing:
+
+Trending fake news stories
+Recently debunked claims
+Fact-checked viral posts
+7. Fake News Education Page
+
+A page explaining:
+
+How fake news spreads
+How to identify fake news
+Common misinformation tactics
+Tips to verify news.
+8. Report Fake News
+
+Users can submit:
+
+Suspicious news links
+Viral WhatsApp forwards
+Screenshots
+
+Admin panel should store these for review.
+
+9. Community Verification System
+
+Users can:
+
+Vote if news is real or fake
+Comment with sources
+Upvote correct fact checks
+10. Browser Extension Integration
+
+Design the website backend so it can later support a browser extension that detects fake news automatically when browsing.
+
+Admin Panel Features
+
+Admin dashboard should include:
+
+Fake news reports
+User submissions
+Analytics dashboard
+Trending misinformation topics
+User activity tracking
+UI / UX Design
+
+Create a modern AI tech style interface:
+
+Pages:
+
+Home page
+Fake news checker tool
+URL verification page
+Screenshot analyzer
+Fact-check assistant
+Trending fake news
+Education page
+Report fake news
+Admin dashboard
+
+Design style:
+
+Dark / Light mode
+Clean AI dashboard
+Charts for credibility scores
+News cards layout
+Technology Stack
+
+Frontend:
+
+React
+Tailwind CSS
+Chart.js
+
+Backend:
+
+Node.js
+Express
+
+AI Features:
+
+NLP analysis
+Fake news classification model
+Sentiment analysis
+OCR for screenshots
+
+Database:
+
+Firebase or MongoDB
+Extra Advanced Features (for innovation)
+
+Add these advanced features:
+
+AI Misinformation Score
+Deepfake news detection indicator
+Emotion manipulation detection
+Credibility radar chart
+Real-time fact-check API
+UI Elements
+
+Include:
+
+AI confidence meter
+Fake vs Real probability graph
+Credibility score badge
+News verification result card
+Animated scanning loader.

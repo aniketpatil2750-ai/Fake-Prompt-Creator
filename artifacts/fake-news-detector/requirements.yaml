@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "Smooth AI scanning animations and page transitions"
+  "recharts": "Data visualization for the admin dashboard"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+  "date-fns": "For formatting timestamps"
+  "react-hook-form": "Form state management"
+  "@hookform/resolvers": "Zod validation for forms"
+
+images:
+  - path: "artifacts/fake-news-detector/public/images/hero-bg.png"
+    description: "Abstract dark tech background with glowing cyan and deep blue neural network nodes and data streams"
+    aspect_ratio: "16:9"
+  - path: "artifacts/fake-news-detector/public/images/ai-brain.png"
+    description: "3D render of an artificial intelligence glowing brain with data particles"
+    aspect_ratio: "1:1"
+  - path: "artifacts/fake-news-detector/public/images/cyber-grid.png"
+    description: "Subtle dark futuristic cyber grid background pattern"
+    aspect_ratio: "16:9"
+
+notes:
+  - Assuming @workspace/api-client-react is available for imports
+  - The application relies heavily on dark mode styles by default

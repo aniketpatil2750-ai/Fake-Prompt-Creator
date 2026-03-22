@@ -1,22 +1,32 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Fake News Detector API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: analyze
+    description: News analysis operations
+  - name: reports
+    description: Report management
+  - name: community
+    description: Community verification
+  - name: admin
+    description: Admin operations
+  - name: sources
+    description: News source credibility
+  - name: trending
+    description: Trending fake news
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +34,283 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /analyze/text:
+    post:
+      operationId: analyzeText
+      tags: [analyze]
+      summary: Analyze news text for fake news indicators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeTextRequest"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+
+  /analyze/url:
+    post:
+      operationId: analyzeUrl
+      tags: [analyze]
+      summary: Analyze a news URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeUrlRequest"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+
+  /analyze/screenshot:
+    post:
+      operationId: analyzeScreenshot
+      tags: [analyze]
+      summary: Analyze a screenshot image for fake news
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeScreenshotRequest"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+
+  /analyze/fact-check:
+    post:
+      operationId: factCheck
+      tags: [analyze]
+      summary: Fact-check a specific claim
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FactCheckRequest"
+      responses:
+        "200":
+          description: Fact check result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FactCheckResult"
+
+  /sources/credibility:
+    post:
+      operationId: checkSourceCredibility
+      tags: [sources]
+      summary: Check credibility of a news source
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SourceCredibilityRequest"
+      responses:
+        "200":
+          description: Source credibility result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SourceCredibilityResult"
+
+  /trending:
+    get:
+      operationId: getTrendingFakeNews
+      tags: [trending]
+      summary: Get trending fake news stories
+      responses:
+        "200":
+          description: List of trending fake news
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrendingListResponse"
+
+  /reports:
+    get:
+      operationId: getReports
+      tags: [reports]
+      summary: Get all submitted reports
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, reviewed, dismissed]
+      responses:
+        "200":
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportsListResponse"
+    post:
+      operationId: submitReport
+      tags: [reports]
+      summary: Submit a fake news report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitReportRequest"
+      responses:
+        "201":
+          description: Report submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+
+  /reports/{id}:
+    patch:
+      operationId: updateReport
+      tags: [reports]
+      summary: Update report status (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateReportRequest"
+      responses:
+        "200":
+          description: Updated report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+
+  /community/votes:
+    get:
+      operationId: getCommunityVotes
+      tags: [community]
+      summary: Get community votes for an analysis
+      parameters:
+        - name: analysisId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Vote counts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoteResult"
+    post:
+      operationId: submitVote
+      tags: [community]
+      summary: Submit a community vote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitVoteRequest"
+      responses:
+        "201":
+          description: Vote recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoteResult"
+
+  /community/comments:
+    get:
+      operationId: getComments
+      tags: [community]
+      summary: Get comments for an analysis
+      parameters:
+        - name: analysisId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of comments
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommentsListResponse"
+    post:
+      operationId: submitComment
+      tags: [community]
+      summary: Submit a comment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitCommentRequest"
+      responses:
+        "201":
+          description: Comment submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Get admin dashboard statistics
+      responses:
+        "200":
+          description: Admin statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+
+  /admin/analyses:
+    get:
+      operationId: getAdminAnalyses
+      tags: [admin]
+      summary: Get all analyses (admin view)
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of analyses
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysesListResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +321,413 @@ components:
       required:
         - status
 
+    AnalyzeTextRequest:
+      type: object
+      properties:
+        text:
+          type: string
+        type:
+          type: string
+          enum: [article, whatsapp, tweet, other]
+      required:
+        - text
+        - type
+
+    AnalyzeUrlRequest:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+        - url
+
+    AnalyzeScreenshotRequest:
+      type: object
+      properties:
+        imageBase64:
+          type: string
+        mimeType:
+          type: string
+      required:
+        - imageBase64
+        - mimeType
+
+    FactCheckRequest:
+      type: object
+      properties:
+        claim:
+          type: string
+      required:
+        - claim
+
+    SourceCredibilityRequest:
+      type: object
+      properties:
+        domain:
+          type: string
+      required:
+        - domain
+
+    AnalysisResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        inputType:
+          type: string
+        inputContent:
+          type: string
+        fakeProbability:
+          type: number
+        realProbability:
+          type: number
+        confidenceScore:
+          type: number
+        verdict:
+          type: string
+          enum: [likely_fake, possibly_fake, uncertain, possibly_real, likely_real]
+        reasons:
+          type: array
+          items:
+            type: string
+        sensationalWords:
+          type: array
+          items:
+            type: string
+        emotionScore:
+          type: number
+        sourceCredibility:
+          type: string
+        trustedSources:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrustedSourceMatch"
+        extractedText:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - inputType
+        - inputContent
+        - fakeProbability
+        - realProbability
+        - confidenceScore
+        - verdict
+        - reasons
+        - sensationalWords
+        - emotionScore
+        - sourceCredibility
+        - trustedSources
+        - createdAt
+
+    TrustedSourceMatch:
+      type: object
+      properties:
+        source:
+          type: string
+        url:
+          type: string
+        relevance:
+          type: string
+      required:
+        - source
+        - relevance
+
+    FactCheckResult:
+      type: object
+      properties:
+        claim:
+          type: string
+        verdict:
+          type: string
+          enum: [true, false, partially_true, unverified, misleading]
+        explanation:
+          type: string
+        sources:
+          type: array
+          items:
+            type: string
+        confidenceScore:
+          type: number
+      required:
+        - claim
+        - verdict
+        - explanation
+        - sources
+        - confidenceScore
+
+    SourceCredibilityResult:
+      type: object
+      properties:
+        domain:
+          type: string
+        trustScore:
+          type: number
+        credibilityLevel:
+          type: string
+          enum: [very_high, high, medium, low, very_low, unknown]
+        politicalBias:
+          type: string
+        countryOfOrigin:
+          type: string
+        description:
+          type: string
+        knownFor:
+          type: array
+          items:
+            type: string
+      required:
+        - domain
+        - trustScore
+        - credibilityLevel
+        - politicalBias
+        - countryOfOrigin
+        - description
+        - knownFor
+
+    TrendingItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        headline:
+          type: string
+        summary:
+          type: string
+        category:
+          type: string
+        fakeProbability:
+          type: number
+        debunkedBy:
+          type: string
+        reportCount:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - headline
+        - summary
+        - category
+        - fakeProbability
+        - debunkedBy
+        - reportCount
+        - createdAt
+
+    TrendingListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrendingItem"
+      required:
+        - items
+
+    SubmitReportRequest:
+      type: object
+      properties:
+        contentType:
+          type: string
+          enum: [url, text, screenshot, whatsapp]
+        content:
+          type: string
+        description:
+          type: string
+        reporterEmail:
+          type: string
+      required:
+        - contentType
+        - content
+
+    UpdateReportRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, reviewed, dismissed]
+        adminNote:
+          type: string
+      required:
+        - status
+
+    Report:
+      type: object
+      properties:
+        id:
+          type: integer
+        contentType:
+          type: string
+        content:
+          type: string
+        description:
+          type: string
+        reporterEmail:
+          type: string
+        status:
+          type: string
+        adminNote:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - contentType
+        - content
+        - status
+        - createdAt
+
+    ReportsListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Report"
+        total:
+          type: integer
+      required:
+        - items
+        - total
+
+    SubmitVoteRequest:
+      type: object
+      properties:
+        analysisId:
+          type: integer
+        vote:
+          type: string
+          enum: [fake, real]
+      required:
+        - analysisId
+        - vote
+
+    VoteResult:
+      type: object
+      properties:
+        analysisId:
+          type: integer
+        fakeVotes:
+          type: integer
+        realVotes:
+          type: integer
+        totalVotes:
+          type: integer
+      required:
+        - analysisId
+        - fakeVotes
+        - realVotes
+        - totalVotes
+
+    SubmitCommentRequest:
+      type: object
+      properties:
+        analysisId:
+          type: integer
+        author:
+          type: string
+        content:
+          type: string
+        sourceUrl:
+          type: string
+      required:
+        - analysisId
+        - author
+        - content
+
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+        analysisId:
+          type: integer
+        author:
+          type: string
+        content:
+          type: string
+        sourceUrl:
+          type: string
+        upvotes:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - analysisId
+        - author
+        - content
+        - upvotes
+        - createdAt
+
+    CommentsListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Comment"
+      required:
+        - items
+
+    AdminStats:
+      type: object
+      properties:
+        totalAnalyses:
+          type: integer
+        totalReports:
+          type: integer
+        pendingReports:
+          type: integer
+        fakeNewsDetected:
+          type: integer
+        realNewsDetected:
+          type: integer
+        totalVotes:
+          type: integer
+        totalComments:
+          type: integer
+        avgFakeProbability:
+          type: number
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+      required:
+        - totalAnalyses
+        - totalReports
+        - pendingReports
+        - fakeNewsDetected
+        - realNewsDetected
+        - totalVotes
+        - totalComments
+        - avgFakeProbability
+        - recentActivity
+
+    ActivityItem:
+      type: object
+      properties:
+        type:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - type
+        - description
+        - createdAt
+
+    AnalysesListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnalysisResult"
+        total:
+          type: integer
+      required:
+        - items
+        - total
